@@ -1082,7 +1082,7 @@
           </div>
           <div class="ci">
             <div class="ic"><svg class="i" data-i="ig"></svg></div>
-            <div><small>Instagram</small><a href="https://instagram.com/usernamekamu" target="_blank">@usernamekamu</a>
+            <div><small>Instagram</small><a href="https://www.instagram.com/fhmicuy/" target="_blank">@fhmicuy</a>
             </div>
           </div>
           <div class="ci">
@@ -1175,9 +1175,9 @@
 
     /* SERTIFIKAT: ganti data di bawah dengan sertifikat kamu */
     const certs = [
-      { t: 'Nama Sertifikat 1', by: 'Penerbit / Lembaga', y: '2026', img: 'assets/sertifikat1.jpg' },
-      { t: 'Nama Sertifikat 2', by: 'Penerbit / Lembaga', y: '2026', img: 'assets/sertifikat2.jpg' },
-      { t: 'Nama Sertifikat 3', by: 'Penerbit / Lembaga', y: '2025', img: 'assets/sertifikat3.jpg' }
+      { t: 'Introduction to HTML', by: 'Sololearn', y: 'Juli 2024', img: 'assets/sertifikat1.jpg' },
+      { t: 'Introduction to CSS', by: 'Sololearn', y: 'Juli 2024', img: 'assets/sertifikat2.jpg' },
+      { t: 'Pengenalan IoT untuk Pendidikan', by: 'PT Bonet Utama', y: 'Agustus 2024', img: 'assets/sertifikat3.jpg' }
     ];
     $('#certList').innerHTML = certs.map(c => `<div class="card cert" data-img="${c.img}"><div class="im"><img src="${c.img}" alt="${c.t}" onerror="this.remove()"></div><div class="tx"><h3>${c.t}</h3><p>${c.by}</p><small>${c.y}</small></div></div>`).join('');
     $$('.cert').forEach(c => c.onclick = () => { const i = c.querySelector('.im img'); if (!i) return; $('#lb img').src = c.dataset.img; $('#lb').classList.add('on') });
