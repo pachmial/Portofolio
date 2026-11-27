@@ -1,452 +1,1197 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth" id="html-root">
+<html lang="id" id="root">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portofolio | PachmiAlkamil</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] }
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofolio | M. Pachmi Al kamil</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ECF0F1;
+      --surface: #fff;
+      --side: #2C3E50;
+      --side2: #34495E;
+      --text: #2C3E50;
+      --muted: #7F8C8D;
+      --line: #BDC3C7;
+      --accent: #34495E;
+      --hl: #2C3E50
+    }
+
+    :root[data-theme=dark] {
+      --bg: #2C3E50;
+      --surface: #34495E;
+      --side: #243342;
+      --side2: #2C3E50;
+      --text: #ECF0F1;
+      --muted: #BDC3C7;
+      --line: #4d6379;
+      --accent: #ECF0F1;
+      --hl: #BDC3C7
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      font-family: Poppins, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background .4s, color .4s;
+      overflow-x: hidden
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    svg.i {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none
+    }
+
+    /* SPLASH */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #2C3E50;
+      color: #ECF0F1;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      transition: transform 1s cubic-bezier(.77, 0, .18, 1)
+    }
+
+    #splash.out {
+      transform: translateY(-100%)
+    }
+
+    #splash:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(#ffffff0d 1px, transparent 1px), linear-gradient(90deg, #ffffff0d 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle, #000 20%, transparent 75%)
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .5;
+      animation: float 7s ease-in-out infinite alternate
+    }
+
+    .b1 {
+      width: 340px;
+      height: 340px;
+      background: #34495E;
+      top: 8%;
+      left: 12%
+    }
+
+    .b2 {
+      width: 300px;
+      height: 300px;
+      background: #7F8C8D;
+      bottom: 6%;
+      right: 10%;
+      animation-delay: -3s;
+      opacity: .35
+    }
+
+    @keyframes float {
+      to {
+        transform: translate(40px, -30px) scale(1.15)
       }
     }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    html { scroll-behavior: smooth; }
-    .nav-link { transition: color 0.2s; }
-    .nav-link:hover { color: #6366f1; }
-    .skill-bar { transition: width 1s ease-in-out; }
+
+    .sp {
+      position: relative;
+      text-align: center;
+      width: min(320px, 80vw)
+    }
+
+    .mono {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 26px;
+      display: grid;
+      place-items: center;
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: 2px
+    }
+
+    .mono svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg)
+    }
+
+    .mono circle {
+      fill: none;
+      stroke-width: 3
+    }
+
+    .mono .t {
+      stroke: #ffffff22
+    }
+
+    .mono .p {
+      stroke: #ECF0F1;
+      stroke-dasharray: 377;
+      stroke-dashoffset: 377;
+      stroke-linecap: round;
+      transition: stroke-dashoffset .15s
+    }
+
+    .mono span {
+      animation: pop .8s .2s both
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: scale(.6)
+      }
+    }
+
+    .sp h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      animation: up .8s .5s both
+    }
+
+    .sp p {
+      color: #BDC3C7;
+      font-size: .8rem;
+      margin: 6px 0 22px;
+      animation: up .8s .7s both
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(16px)
+      }
+    }
+
+    .bar {
+      height: 3px;
+      background: #ffffff22;
+      border-radius: 9px;
+      overflow: hidden
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: #ECF0F1;
+      border-radius: 9px;
+      transition: width .15s
+    }
+
+    #pct {
+      font-size: .75rem;
+      color: #BDC3C7;
+      margin-top: 10px;
+      letter-spacing: .2em
+    }
+
+    /* SIDEBAR */
+    aside {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 270px;
+      background: var(--side);
+      color: #ECF0F1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 34px 20px 22px;
+      z-index: 50;
+      transition: transform .35s, background .4s
+    }
+
+    .ph {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid #BDC3C7;
+      background: #34495E;
+      box-shadow: 0 10px 30px #0004
+    }
+
+    .ph img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.2);
+      transform-origin: 50% 30%
+    }
+
+    aside h1 {
+      font-size: 1.05rem;
+      margin-top: 18px;
+      text-align: center;
+      font-weight: 600
+    }
+
+    aside .role {
+      font-size: .78rem;
+      color: #BDC3C7;
+      text-align: center;
+      margin-top: 4px;
+      line-height: 1.5
+    }
+
+    nav {
+      margin: 30px 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    nav button {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: none;
+      color: #BDC3C7;
+      font: 500 .9rem Poppins;
+      cursor: pointer;
+      transition: .25s;
+      text-align: left
+    }
+
+    nav button:hover {
+      background: #ffffff14;
+      color: #fff;
+      transform: translateX(4px)
+    }
+
+    nav button.on {
+      background: #ECF0F1;
+      color: #2C3E50
+    }
+
+    .tg {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #ffffff33;
+      background: none;
+      color: #ECF0F1;
+      padding: 10px 18px;
+      border-radius: 99px;
+      cursor: pointer;
+      font: 500 .8rem Poppins;
+      transition: .25s
+    }
+
+    .tg:hover {
+      background: #ffffff1a
+    }
+
+    #menu {
+      display: none;
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 60;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--side);
+      color: #fff;
+      cursor: pointer;
+      place-items: center
+    }
+
+    #ov {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0006;
+      z-index: 40
+    }
+
+    /* MAIN */
+    main {
+      margin-left: 270px;
+      min-height: 100vh;
+      padding: 64px 56px
+    }
+
+    .view {
+      display: none;
+      max-width: 900px;
+      margin: auto;
+      animation: in .55s cubic-bezier(.2, .8, .2, 1)
+    }
+
+    .view.on {
+      display: block
+    }
+
+    @keyframes in {
+      from {
+        opacity: 0;
+        transform: translateY(24px)
+      }
+    }
+
+    .tag {
+      font-size: .75rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 8px
+    }
+
+    h2.h {
+      font-size: 2rem;
+      margin-bottom: 26px;
+      font-weight: 700
+    }
+
+    .sub {
+      color: var(--muted);
+      line-height: 1.8
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px;
+      transition: .3s
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font: 500 .9rem Poppins;
+      cursor: pointer;
+      border: 1px solid var(--accent);
+      transition: .25s
+    }
+
+    .btn.f {
+      background: var(--accent);
+      color: var(--bg)
+    }
+
+    .btn.f:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px #2C3E5040
+    }
+
+    .btn.o {
+      background: none;
+      color: var(--text)
+    }
+
+    .btn.o:hover {
+      background: var(--accent);
+      color: var(--bg)
+    }
+
+    .hero {
+      min-height: calc(100vh - 128px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center
+    }
+
+    .hero h2 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      font-weight: 700
+    }
+
+    .hero h2 em {
+      font-style: normal;
+      color: var(--muted)
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px
+    }
+
+    .soc {
+      display: flex;
+      gap: 12px;
+      margin-top: 34px
+    }
+
+    .soc a {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      transition: .25s
+    }
+
+    .soc a:hover {
+      background: var(--accent);
+      color: var(--bg);
+      transform: translateY(-3px)
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px
+    }
+
+    .stat {
+      text-align: center
+    }
+
+    .stat b {
+      font-size: 2rem;
+      display: block
+    }
+
+    .stat span {
+      font-size: .8rem;
+      color: var(--muted)
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 34px #2C3E5022
+    }
+
+    /* ORBIT */
+    .orbit {
+      position: relative;
+      width: min(520px, 100%);
+      aspect-ratio: 1;
+      margin: 0 auto
+    }
+
+    .orbit .core {
+      position: absolute;
+      inset: 36%;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      text-align: center;
+      font-size: .9rem;
+      line-height: 1.3;
+      box-shadow: 0 0 0 12px #7F8C8D22, 0 0 0 26px #7F8C8D11
+    }
+
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px dashed var(--line);
+      animation: spin 28s linear infinite
+    }
+
+    .ring.r1 {
+      inset: 23%
+    }
+
+    .ring.r2 {
+      inset: 4%;
+      animation-duration: 44s;
+      animation-direction: reverse
+    }
+
+    .ring {
+      pointer-events: none
+    }
+
+    .ring .it {
+      pointer-events: auto
+    }
+
+    .orbit:has(.it:hover) .ring,
+    .orbit:has(.it:hover) .ring img {
+      animation-play-state: paused
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .ring .it {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      margin: -28px 0 0 -28px
+    }
+
+    .ring img {
+      width: 100%;
+      height: 100%;
+      padding: 11px;
+      background: #ECF0F1;
+      border: 2px solid var(--line);
+      border-radius: 50%;
+      box-shadow: 0 6px 16px #0002;
+      animation: spin 28s linear infinite reverse;
+      transition: transform .25s;
+      cursor: pointer
+    }
+
+    .r2 img {
+      animation-duration: 44s;
+      animation-direction: normal
+    }
+
+    .ring .it:hover img {
+      transform: scale(1.25)
+    }
+
+    .ring .it span {
+      position: absolute;
+      left: 50%;
+      top: -28px;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: var(--bg);
+      font-size: .7rem;
+      padding: 3px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s
+    }
+
+    .ring .it:hover span {
+      opacity: 1
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 34px
+    }
+
+    .chips span {
+      font-size: .8rem;
+      padding: 7px 16px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: var(--surface)
+    }
+
+    /* SKILL CARDS */
+    nav button.par {
+      background: #ffffff14;
+      color: #fff
+    }
+
+    .grp>button {
+      width: 100%
+    }
+
+    .chev {
+      margin-left: auto;
+      width: 16px !important;
+      height: 16px !important;
+      transition: transform .3s
+    }
+
+    .grp.open .chev {
+      transform: rotate(180deg)
+    }
+
+    .sm {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      margin: 4px 0 4px 22px;
+      padding-left: 12px;
+      border-left: 1px solid #ffffff26
+    }
+
+    .grp.open .sm {
+      display: flex
+    }
+
+    .sm button {
+      padding: 9px 14px;
+      font-size: .82rem
+    }
+
+    .lead {
+      max-width: 600px;
+      margin: -10px 0 34px
+    }
+
+    .sk {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+      margin-top: 44px
+    }
+
+    .sc {
+      position: relative;
+      overflow: hidden;
+      animation: in .55s backwards;
+      animation-delay: calc(var(--n)*70ms)
+    }
+
+    .sc:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 3px;
+      width: 0;
+      background: var(--accent);
+      transition: width .5s
+    }
+
+    .sc:hover:before {
+      width: 100%
+    }
+
+    .sc .lg {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px
+    }
+
+    .sc .lg img {
+      width: 28px;
+      height: 28px
+    }
+
+    .sc .lg svg {
+      width: 26px;
+      height: 26px;
+      color: var(--accent)
+    }
+
+    .sc h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px
+    }
+
+    .sc p {
+      font-size: .84rem;
+      color: var(--muted);
+      line-height: 1.7
+    }
+
+    .sc .no {
+      position: absolute;
+      right: 20px;
+      top: 12px;
+      font-size: 2.4rem;
+      font-weight: 700;
+      opacity: .08
+    }
+
+    .bd {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: .7rem;
+      padding: 3px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: var(--bg)
+    }
+
+    .quote {
+      margin-top: 30px;
+      text-align: center;
+      font-style: italic;
+      color: var(--muted);
+      padding: 26px
+    }
+
+    /* CERT */
+    .certs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px
+    }
+
+    .cert {
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer
+    }
+
+    .cert .im {
+      height: 170px;
+      background: linear-gradient(135deg, #BDC3C7, #7F8C8D);
+      display: grid;
+      place-items: center;
+      color: #2C3E50;
+      overflow: hidden
+    }
+
+    .cert img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s
+    }
+
+    .cert:hover img {
+      transform: scale(1.08)
+    }
+
+    .cert .tx {
+      padding: 18px 20px
+    }
+
+    .cert h3 {
+      font-size: 1rem;
+      margin-bottom: 4px
+    }
+
+    .cert p {
+      font-size: .8rem;
+      color: var(--muted)
+    }
+
+    .cert small {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: .72rem;
+      padding: 3px 12px;
+      border-radius: 99px;
+      background: var(--bg);
+      border: 1px solid var(--line)
+    }
+
+    #lb {
+      position: fixed;
+      inset: 0;
+      background: #000b;
+      z-index: 90;
+      display: none;
+      place-items: center;
+      padding: 30px;
+      cursor: zoom-out
+    }
+
+    #lb.on {
+      display: grid
+    }
+
+    #lb img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 12px;
+      animation: in .3s
+    }
+
+    /* FORM */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    input,
+    textarea {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font: .9rem Poppins;
+      outline: 0;
+      transition: .2s
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent)
+    }
+
+    .ci {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 22px
+    }
+
+    .ci .ic {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center
+    }
+
+    .ci small {
+      color: var(--muted);
+      display: block;
+      font-size: .75rem
+    }
+
+    #ok {
+      display: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: .85rem
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: .78rem;
+      margin-top: 60px
+    }
+
+    @media(max-width:900px) {
+      aside {
+        transform: translateX(-100%)
+      }
+
+      aside.open {
+        transform: none
+      }
+
+      #menu {
+        display: grid
+      }
+
+      #ov.on {
+        display: block
+      }
+
+      main {
+        margin: 0;
+        padding: 80px 22px 40px
+      }
+
+      .grid2 {
+        grid-template-columns: 1fr
+      }
+
+      .ring .it {
+        width: 44px;
+        height: 44px;
+        margin: -22px 0 0 -22px
+      }
+
+      .ring img {
+        padding: 8px
+      }
+    }
   </style>
 </head>
-<body class="bg-white dark:bg-gray-950 text-gray-800 dark:text-gray-100 font-sans transition-colors duration-300">
 
-  <!-- NAVBAR -->
-  <nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-gray-950/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800">
-    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="#hero" class="text-lg font-bold tracking-tight">
-        Alkamil<span class="text-indigo-500">.</span>
-      </a>
-      <!-- Desktop Menu -->
-      <div class="hidden md:flex items-center gap-6 text-sm font-medium">
-        <a href="#about" class="nav-link hover:text-indigo-500">About</a>
-        <a href="#skills" class="nav-link hover:text-indigo-500">Skills</a>
-        <a href="#projects" class="nav-link hover:text-indigo-500">Projects</a>
-        <a href="#contact" class="nav-link hover:text-indigo-500">Contact</a>
-        <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition" aria-label="Toggle dark mode">
-          <svg id="icon-sun" class="hidden w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-9H21M3 12H2m15.36-6.36l-.71.71M6.34 17.66l-.71.71M17.66 17.66l-.71-.71M6.34 6.34l-.71-.71M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
-          <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-        </button>
-      </div>
-      <!-- Mobile hamburger -->
-      <button id="menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-    </div>
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-3 text-sm font-medium border-t border-gray-100 dark:border-gray-800">
-      <a href="#about" class="nav-link py-2">About</a>
-      <a href="#skills" class="nav-link py-2">Skills</a>
-      <a href="#projects" class="nav-link py-2">Projects</a>
-      <a href="#contact" class="nav-link py-2">Contact</a>
-    </div>
-  </nav>
+<body>
 
-  <!-- HERO -->
-  <section id="hero" class="min-h-screen flex items-center pt-20">
-    <div class="max-w-5xl mx-auto px-6 py-24">
-      <p class="text-indigo-500 font-semibold mb-3 text-sm tracking-widest uppercase">Halo, perkenalkan</p>
-      <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-5">
-        Saya <span class="text-indigo-500">M. Pachmi Alkamil</span>,<br />
-        Pelajar SMK Negeri 4<br class="hidden md:block" />
-        Kota Bogor.
-      </h1>
-      <p class="text-gray-500 dark:text-gray-400 text-lg max-w-xl mb-10 leading-relaxed">
-        Saya belajar dan membangun project web dengan penuh semangat.
-        Tertarik pada web development dan terus berkembang setiap harinya.
-      </p>
-      <div class="flex flex-wrap gap-4">
-        <a href="#projects" class="px-6 py-3 bg-indigo-500 hover:bg-indigo-600 text-white rounded-xl font-medium transition shadow-lg shadow-indigo-200 dark:shadow-none">
-          Lihat Project
-        </a>
-        <a href="#contact" class="px-6 py-3 border border-gray-300 dark:border-gray-700 rounded-xl font-medium hover:border-indigo-500 dark:hover:border-indigo-500 transition">
-          Hubungi Saya
-        </a>
-        <a href="assets/cv.pdf" download class="px-6 py-3 border border-gray-300 dark:border-gray-700 rounded-xl font-medium hover:border-indigo-500 dark:hover:border-indigo-500 transition flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-           CV Saya
-        </a>
+  <!-- SPLASH -->
+  <div id="splash">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="sp">
+      <div class="mono">
+        <svg viewBox="0 0 130 130">
+          <circle class="t" cx="65" cy="65" r="60" />
+          <circle class="p" id="ring" cx="65" cy="65" r="60" />
+        </svg>
+        <span>PA</span>
       </div>
-      <!-- Sosial Media -->
-      <div class="flex gap-4 mt-10">
-        <a href="https://github.com/pachmial" target="_blank" class="text-gray-400 hover:text-indigo-500 transition">
-          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.29 9.41 7.86 10.94.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 012.87-.39c.97 0 1.95.13 2.87.39 2.19-1.49 3.14-1.18 3.14-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.67.8.56C20.22 21.4 23.5 17.1 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
-        </a>
-        <a href="https://instagram.com/usernamekamu" target="_blank" class="text-gray-400 hover:text-indigo-500 transition">
-          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.332 3.608 1.308.975.975 1.246 2.242 1.308 3.608.058 1.265.07 1.645.07 4.851s-.012 3.584-.07 4.85c-.062 1.366-.333 2.633-1.308 3.608-.975.975-2.242 1.246-3.608 1.308-1.265.058-1.645.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.333-3.608-1.308-.975-.975-1.246-2.242-1.308-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.333-2.633 1.308-3.608.975-.975 2.242-1.246 3.608-1.308C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.333.015 7.053.072 5.773.13 4.548.425 3.515 1.458 2.482 2.49 2.187 3.715 2.13 4.995 2.072 6.274 2.057 6.683 2.057 12c0 5.317.015 5.726.072 7.005.057 1.28.352 2.505 1.385 3.538 1.033 1.033 2.258 1.328 3.538 1.385C8.333 23.985 8.741 24 12 24s3.667-.015 4.947-.072c1.28-.057 2.505-.352 3.538-1.385 1.033-1.033 1.328-2.258 1.385-3.538.057-1.279.072-1.688.072-7.005 0-5.317-.015-5.726-.072-7.005-.057-1.28-.352-2.505-1.385-3.538C19.452.425 18.227.13 16.947.072 15.667.015 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-        </a>
-        <a href="mailto:alkamilpachmi@gmail.com" class="text-gray-400 hover:text-indigo-500 transition">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-        </a>
-      </div>
+      <h2>Pachmi Al kamil</h2>
+      <p>Junior Web Developer &bull; SMKN 4 Bogor</p>
+      <div class="bar"><i id="fill"></i></div>
+      <div id="pct">0%</div>
     </div>
-  </section>
+  </div>
 
-  <!-- ABOUT -->
-  <section id="about" class="py-24 bg-gray-50 dark:bg-gray-900">
-    <div class="max-w-5xl mx-auto px-6">
-      <p class="text-indigo-500 text-sm font-semibold tracking-widest uppercase mb-2">Tentang</p>
-      <h2 class="text-3xl font-bold mb-8">Siapa Saya?</h2>
-      <div class="grid md:grid-cols-2 gap-12 items-center">
+  <button id="menu" aria-label="Menu"><svg class="i" data-i="menu"></svg></button>
+  <div id="ov"></div>
+
+  <!-- SIDEBAR -->
+  <aside id="side">
+    <div class="ph"><img src="assets/foto.png" alt="Foto M. Pachmi Al kamil"
+        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%2334495E%22/%3E%3Ctext x=%2250%22 y=%2262%22 font-size=%2236%22 text-anchor=%22middle%22 fill=%2２%23ECF0F1%2２ font-family=%２２sans-serif%２２%3EPA%3C/text%3E%3C/svg%3E'">
+    </div>
+    <h1>M. Pachmi Al kamil</h1>
+    <p class="role">Junior Web Developer<br>Pelajar SMK Negeri 4 Kota Bogor</p>
+    <nav>
+      <button data-v="home" class="on"><svg class="i" data-i="home"></svg>Beranda</button>
+      <button data-v="about"><svg class="i" data-i="user"></svg>Tentang</button>
+      <div class="grp">
+        <button id="grpBtn"><svg class="i" data-i="code"></svg>Kemampuan<svg class="i chev"
+            data-i="chev"></svg></button>
+        <div class="sm">
+          <button data-v="tech">Technical Skill</button>
+          <button data-v="soft">Soft Skill</button>
+        </div>
+      </div>
+      <button data-v="certs"><svg class="i" data-i="award"></svg>Sertifikat</button>
+      <button data-v="contact"><svg class="i" data-i="mail"></svg>Kontak</button>
+    </nav>
+    <button class="tg" id="theme"><svg class="i" id="tic" data-i="moon"></svg><span id="tt">Mode Gelap</span></button>
+  </aside>
+
+  <main>
+    <!-- HOME -->
+    <section class="view on" id="home">
+      <div class="hero">
+        <p class="tag">Halo, perkenalkan</p>
+        <h2>Saya <em>M. Pachmi Al kamil</em>,<br>membangun web dengan penuh semangat.</h2>
+        <p class="sub" style="max-width:520px">Pelajar SMK Negeri 4 Kota Bogor yang tertarik pada web development dan
+          terus berkembang setiap harinya.</p>
+        <div class="row">
+          <button class="btn f" data-go="certs">Lihat Sertifikat</button>
+          <button class="btn o" data-go="contact">Hubungi Saya</button>
+          <a class="btn o" href="assets/cv.pdf" target="_blank" rel="noopener"><svg class="i" data-i="eye"></svg>Lihat
+            CV</a>
+        </div>
+        <div class="soc">
+          <a href="https://github.com/pachmial" target="_blank" aria-label="GitHub"><svg class="i"
+              data-i="gh"></svg></a>
+          <a href="https://www.instagram.com/fhmicuy/" target="_blank" aria-label="@fhmicuy"><svg class="i"
+              data-i="ig"></svg></a>
+          <a href="https://www.linkedin.com/in/pachmialkamil" target="_blank" aria-label="LinkedIn"><svg class="i"
+              data-i="in"></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="view" id="about">
+      <p class="tag">Tentang</p>
+      <h2 class="h">Siapa Saya?</h2>
+      <div class="card" style="margin-bottom:18px">
+        <p class="sub">Saya adalah siswa SMK Negeri 4 jurusan Pengembangan Perangkat Lunak yang memiliki ketertarikan
+          besar di bidang web development. Saya mulai belajar coding dan terus berkembang lewat proyek-proyek yang saya
+          bangun sendiri maupun bersama dengan rekan-rekan.</p>
+        <p class="sub" style="margin-top:14px">Saya percaya bahwa belajar terbaik adalah dengan langsung membuat
+          sesuatu. Setiap project adalah kesempatan untuk tumbuh dan memahami hal baru.</p>
+      </div>
+      <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+        <div class="card stat"><b>4+</b><span>Project Selesai</span></div>
+        <div class="card stat"><b>3+</b><span>Tahun Belajar</span></div>
+        <div class="card stat"><b>7+</b><span>Teknologi Dipelajari</span></div>
+        <div class="card stat"><b>&infin;</b><span>Semangat Belajar</span></div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="view" id="tech">
+      <p class="tag">Kemampuan</p>
+      <h2 class="h">Technical Skill</h2>
+      <p class="sub lead">Teknologi yang saya pelajari dan gunakan untuk membangun website maupun aplikasi, dari
+        tampilan sampai sisi server.</p>
+      <div class="orbit" id="orbit">
+        <div class="core">Tech<br>Stack</div>
+        <div class="ring r1" id="r1"></div>
+        <div class="ring r2" id="r2"></div>
+      </div>
+      <div class="sk" id="techList"></div>
+    </section>
+
+    <section class="view" id="soft">
+      <p class="tag">Kemampuan</p>
+      <h2 class="h">Soft Skill</h2>
+      <p class="sub lead">Selain kemampuan teknis, sikap dan cara kerja juga penting agar bisa berkembang dan bekerja
+        sama dengan baik.</p>
+      <div class="sk" id="softList" style="margin-top:0"></div>
+      <div class="card quote">&ldquo;Skill teknis membuat kita bisa membangun, soft skill membuat kita bisa bertumbuh
+        bersama.&rdquo;</div>
+    </section>
+
+    <!-- CERTS -->
+    <section class="view" id="certs">
+      <p class="tag">Pencapaian</p>
+      <h2 class="h">Sertifikat Saya</h2>
+      <div class="certs" id="certList"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="view" id="contact">
+      <p class="tag">Kontak</p>
+      <h2 class="h">Hubungi Saya</h2>
+      <div class="grid2">
         <div>
-          <p class="text-gray-500 dark:text-gray-400 leading-relaxed mb-4">
-            Saya adalah siswa SMK Negeri 4 jurusan Pengembangan Perangkat Lunak yang memiliki ketertarikan besar di bidang web development.
-            Saya mulai belajar coding dan terus berkembang lewat proyek-proyek yang saya bangun sendiri.
-          </p>
-          <p class="text-gray-500 dark:text-gray-400 leading-relaxed">
-            Saya percaya bahwa belajar terbaik adalah dengan langsung membuat sesuatu.
-            Setiap project adalah kesempatan untuk tumbuh dan memahami hal baru.
-          </p>
-        </div>
-        <!-- Stats -->
-        <div class="grid grid-cols-2 gap-4">
-          <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 text-center">
-            <p class="text-3xl font-bold text-indigo-500">3+</p>
-            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Project Selesai</p>
+          <div class="ci">
+            <div class="ic"><svg class="i" data-i="mail"></svg></div>
+            <div><small>Email</small><a href="mailto:alkamilpachmi@gmail.com">alkamilpachmi@gmail.com</a></div>
           </div>
-          <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 text-center">
-            <p class="text-3xl font-bold text-indigo-500">2+</p>
-            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Tahun Belajar</p>
-          </div>
-          <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 text-center">
-            <p class="text-3xl font-bold text-indigo-500">8+</p>
-            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Teknologi Dipelajari</p>
-          </div>
-          <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 text-center">
-            <p class="text-3xl font-bold text-indigo-500">∞</p>
-            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Semangat Belajar</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills" class="py-24">
-    <div class="max-w-5xl mx-auto px-6">
-      <p class="text-indigo-500 text-sm font-semibold tracking-widest uppercase mb-2">Kemampuan</p>
-      <h2 class="text-3xl font-bold mb-10">Skills Saya</h2>
-      <div class="grid md:grid-cols-2 gap-6">
-        <!-- Skill items -->
-        <div class="space-y-5">
-          <div>
-            <div class="flex justify-between mb-1">
-              <span class="font-medium text-sm">HTML & CSS</span>
-              <span class="text-sm text-gray-400">90%</span>
-            </div>
-            <div class="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-2">
-              <div class="skill-bar bg-indigo-500 h-2 rounded-full" style="width: 90%"></div>
+          <div class="ci">
+            <div class="ic"><svg class="i" data-i="ig"></svg></div>
+            <div><small>Instagram</small><a href="https://instagram.com/usernamekamu" target="_blank">@usernamekamu</a>
             </div>
           </div>
-          <div>
-            <div class="flex justify-between mb-1">
-              <span class="font-medium text-sm">JavaScript</span>
-              <span class="text-sm text-gray-400">70%</span>
-            </div>
-            <div class="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-2">
-              <div class="skill-bar bg-indigo-500 h-2 rounded-full" style="width: 70%"></div>
-            </div>
+          <div class="ci">
+            <div class="ic"><svg class="i" data-i="in"></svg></div>
+            <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/pachmialkamil"
+                target="_blank">linkedin.com/in/pachmialkamil</a></div>
           </div>
-          <div>
-            <div class="flex justify-between mb-1">
-              <span class="font-medium text-sm">PHP</span>
-              <span class="text-sm text-gray-400">75%</span>
-            </div>
-            <div class="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-2">
-              <div class="skill-bar bg-indigo-500 h-2 rounded-full" style="width: 75%"></div>
-            </div>
-          </div>
-          <div>
-            <div class="flex justify-between mb-1">
-              <span class="font-medium text-sm">Laravel</span>
-              <span class="text-sm text-gray-400">65%</span>
-            </div>
-            <div class="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-2">
-              <div class="skill-bar bg-indigo-500 h-2 rounded-full" style="width: 65%"></div>
+          <div class="ci">
+            <div class="ic"><svg class="i" data-i="gh"></svg></div>
+            <div><small>GitHub</small><a href="https://github.com/pachmial" target="_blank">github.com/pachmial</a>
             </div>
           </div>
         </div>
-        <div class="space-y-5">
-          <div>
-            <div class="flex justify-between mb-1">
-              <span class="font-medium text-sm">MySQL</span>
-              <span class="text-sm text-gray-400">70%</span>
-            </div>
-            <div class="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-2">
-              <div class="skill-bar bg-indigo-500 h-2 rounded-full" style="width: 70%"></div>
-            </div>
-          </div>
-          <div>
-            <div class="flex justify-between mb-1">
-              <span class="font-medium text-sm">Tailwind CSS</span>
-              <span class="text-sm text-gray-400">80%</span>
-            </div>
-            <div class="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-2">
-              <div class="skill-bar bg-indigo-500 h-2 rounded-full" style="width: 80%"></div>
-            </div>
-          </div>
-          <div>
-            <div class="flex justify-between mb-1">
-              <span class="font-medium text-sm">Git & GitHub</span>
-              <span class="text-sm text-gray-400">65%</span>
-            </div>
-            <div class="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-2">
-              <div class="skill-bar bg-indigo-500 h-2 rounded-full" style="width: 65%"></div>
-            </div>
-          </div>
-          <div>
-            <div class="flex justify-between mb-1">
-              <span class="font-medium text-sm">Figma (Basic)</span>
-              <span class="text-sm text-gray-400">50%</span>
-            </div>
-            <div class="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-2">
-              <div class="skill-bar bg-indigo-500 h-2 rounded-full" style="width: 50%"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- Tech Badges -->
-      <div class="mt-12 flex flex-wrap gap-3">
-        <span class="px-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium">HTML5</span>
-        <span class="px-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium">CSS3</span>
-        <span class="px-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium">JavaScript</span>
-        <span class="px-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium">PHP</span>
-        <span class="px-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium">Laravel</span>
-        <span class="px-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium">MySQL</span>
-        <span class="px-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium">Tailwind CSS</span>
-        <span class="px-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium">Git</span>
-        <span class="px-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium">GitHub</span>
-        <span class="px-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium">VS Code</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects" class="py-24 bg-gray-50 dark:bg-gray-900">
-    <div class="max-w-5xl mx-auto px-6">
-      <p class="text-indigo-500 text-sm font-semibold tracking-widest uppercase mb-2">Karya</p>
-      <h2 class="text-3xl font-bold mb-10">Project Saya</h2>
-      <div class="grid md:grid-cols-2 gap-6">
-
-        <!-- Project 1 -->
-        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden hover:shadow-xl transition-shadow duration-300 group">
-          <div class="w-full h-44 overflow-hidden bg-gray-100 dark:bg-gray-700">
-            <img src="assets/project1.png" alt="Smart e-Parkir"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center text-4xl bg-indigo-50 dark:bg-indigo-900/20\'>🛒</div>'" />
-          </div>
-          <div class="p-6">
-            <h3 class="font-bold text-lg mb-2">Smart e-Parkir</h3>
-            <p class="text-gray-500 dark:text-gray-400 text-sm mb-4 leading-relaxed">
-              Website untuk mengelola parkir secara cerdas dengan fitur pemantauan dan pembayaran otomatis.
-            </p>
-            <div class="flex flex-wrap gap-2 mb-5">
-              <span class="text-xs px-3 py-1 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 rounded-full">Laravel</span>
-              <span class="text-xs px-3 py-1 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 rounded-full">MySQL</span>
-              <span class="text-xs px-3 py-1 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 rounded-full">Tailwind</span>
-            </div>
-            <div class="flex gap-3">
-              <a href="https://github.com/pachmial/e-Parkir" target="_blank" class="flex items-center gap-2 text-sm font-medium hover:text-indigo-500 transition">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.29 9.41 7.86 10.94.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 012.87-.39c.97 0 1.95.13 2.87.39 2.19-1.49 3.14-1.18 3.14-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.67.8.56C20.22 21.4 23.5 17.1 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
-                Source Code
-              </a>
-              <a href="https://opetteam.cibunarhiap.id/" target="_blank" class="flex items-center gap-2 text-sm font-medium text-indigo-500 hover:text-indigo-600 transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                Live Demo
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden hover:shadow-xl transition-shadow duration-300 group">
-          <div class="w-full h-44 overflow-hidden bg-gray-100 dark:bg-gray-700">
-            <img src="assets/project2.png" alt="Cavosh"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center text-4xl bg-purple-50 dark:bg-purple-900/20\'>📋</div>'" />
-          </div>
-          <div class="p-6">
-            <h3 class="font-bold text-lg mb-2">Cavosh</h3>
-            <p class="text-gray-500 dark:text-gray-400 text-sm mb-4 leading-relaxed">
-              Cavosh adalah aplikasi web untuk memesan makanan dan minuman secara online.
-            </p>
-            <div class="flex flex-wrap gap-2 mb-5">
-              <span class="text-xs px-3 py-1 bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-300 rounded-full">Laravel</span>
-              <span class="text-xs px-3 py-1 bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-300 rounded-full">MySQL</span>
-              <span class="text-xs px-3 py-1 bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-300 rounded-full">Bootstrap</span>
-            </div>
-            <div class="flex gap-3">
-              <a href="https://github.com/pachmial/Cavosh" target="_blank" class="flex items-center gap-2 text-sm font-medium hover:text-indigo-500 transition">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.29 9.41 7.86 10.94.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 012.87-.39c.97 0 1.95.13 2.87.39 2.19-1.49 3.14-1.18 3.14-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.67.8.56C20.22 21.4 23.5 17.1 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
-                Source Code
-              </a>
-             <a href="https:" target="_blank" class="flex items-center gap-2 text-sm font-medium text-indigo-500 hover:text-indigo-600 transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                Live Demo
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden hover:shadow-xl transition-shadow duration-300 group">
-          <div class="w-full h-44 overflow-hidden bg-gray-100 dark:bg-gray-700">
-            <img src="assets/project3.png" alt="Flawly Class"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center text-4xl bg-green-50 dark:bg-green-900/20\'>📝</div>'" />
-          </div>
-          <div class="p-6">
-            <h3 class="font-bold text-lg mb-2">Flawly Class</h3>
-            <p class="text-gray-500 dark:text-gray-400 text-sm mb-4 leading-relaxed">
-              Aplikasi kelas online dengan fitur zoom dan manajemen materi.
-            </p>
-            <div class="flex flex-wrap gap-2 mb-5">
-              <span class="text-xs px-3 py-1 bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-300 rounded-full">Flutter</span>
-              <span class="text-xs px-3 py-1 bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-300 rounded-full">Dart</span>
-              <span class="text-xs px-3 py-1 bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-300 rounded-full">Supabase</span>
-            </div>
-            <div class="flex gap-3">
-              <a href="https://github.com/pachmial/ProjectFlawlyClass" target="_blank" class="flex items-center gap-2 text-sm font-medium hover:text-indigo-500 transition">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.29 9.41 7.86 10.94.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 012.87-.39c.97 0 1.95.13 2.87.39 2.19-1.49 3.14-1.18 3.14-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.67.8.56C20.22 21.4 23.5 17.1 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
-                Source Code
-              </a>
-             <a href="https:" target="_blank" class="flex items-center gap-2 text-sm font-medium text-indigo-500 hover:text-indigo-600 transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                Live Demo
-              </a>
-                </div>
-            </div>
-          </div>
-
-        <!-- Card tambah project -->
-        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-dashed border-gray-300 dark:border-gray-600 flex items-center justify-center h-full min-h-[200px] hover:border-indigo-400 transition cursor-pointer">
-          <div class="text-center p-6">
-            <p class="text-4xl mb-3">➕</p>
-            <p class="text-gray-400 font-medium">Project berikutnya</p>
-            <p class="text-gray-300 dark:text-gray-600 text-sm mt-1">Coming soon...</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="py-24">
-    <div class="max-w-5xl mx-auto px-6">
-      <p class="text-indigo-500 text-sm font-semibold tracking-widest uppercase mb-2">Kontak</p>
-      <h2 class="text-3xl font-bold mb-4">Hubungi Saya</h2>
-      <div class="grid md:grid-cols-2 gap-12">
-        <!-- Info -->
-        <div class="space-y-6">
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 bg-indigo-50 dark:bg-indigo-900/30 rounded-xl flex items-center justify-center text-indigo-500 text-xl">📧</div>
-            <div>
-              <p class="text-sm text-gray-400">Email</p>
-              <a href="mailto:alkamilpachmi@gmail.com" class="font-medium hover:text-indigo-500 transition">alkamilpachmi@gmail.com</a>
-            </div>
-          </div>
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 bg-indigo-50 dark:bg-indigo-900/30 rounded-xl flex items-center justify-center text-indigo-500 text-xl">📱</div>
-            <div>
-              <p class="text-sm text-gray-400">Instagram</p>
-              <a href="https://instagram.com/usernamekamu" target="_blank" class="font-medium hover:text-indigo-500 transition">@usernamekamu</a>
-            </div>
-          </div>
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 bg-indigo-50 dark:bg-indigo-900/30 rounded-xl flex items-center justify-center text-indigo-500 text-xl">💻</div>
-            <div>
-              <p class="text-sm text-gray-400">GitHub</p>
-              <a href="https://github.com/pachmial" target="_blank" class="font-medium hover:text-indigo-500 transition">github.com/pachmial</a>
-            </div>
-          </div>
-        </div>
-        <!-- Form (Formspree) -->
-        <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="space-y-4">
-          <div id="form-success" class="hidden p-4 bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 rounded-xl text-sm font-medium">
-            ✅ Pesan berhasil dikirim! Terima kasih.
-          </div>
-          <input type="text" name="name" placeholder="Nama " required
-            class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:border-indigo-500 transition text-sm" />
-          <input type="email" name="email" placeholder="Email " required
-            class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:border-indigo-500 transition text-sm" />
-          <textarea name="message" rows="4" placeholder="Pesan..." required
-            class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:border-indigo-500 transition resize-none text-sm"></textarea>
-          <button type="submit"
-            class="w-full px-6 py-3 bg-indigo-500 hover:bg-indigo-600 text-white rounded-xl font-medium transition">
-            Kirim Pesan 
-          </button>
+        <form id="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div id="ok">Pesan berhasil dikirim! Terima kasih.</div>
+          <input name="name" placeholder="Nama" required>
+          <input type="email" name="email" placeholder="Email" required>
+          <textarea name="message" rows="4" placeholder="Pesan..." required></textarea>
+          <button class="btn f" type="submit" style="justify-content:center">Kirim Pesan</button>
         </form>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-gray-100 dark:border-gray-800 py-8 text-center">
-    <p class="text-sm text-gray-400">
-      © 2026 <span class="text-indigo-500 font-medium">Pachmialkamil</span>. Dibuat dengan menggunakan HTML & Tailwind CSS.
-    </p>
-  </footer>
+    <footer>&copy; 2026 Pachmialkamil. Dibuat dengan HTML, CSS &amp; JavaScript.</footer>
+  </main>
+
+  <div id="lb"><img alt=""></div>
 
   <script>
-    // Dark Mode
-    const btn = document.getElementById('theme-toggle');
-    const html = document.getElementById('html-root');
-    const sun = document.getElementById('icon-sun');
-    const moon = document.getElementById('icon-moon');
+    const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
-    if (localStorage.getItem('theme') === 'dark' ||
-        (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      html.classList.add('dark');
-      sun.classList.remove('hidden');
-      moon.classList.add('hidden');
+    /* ICONS */
+    const IC = { home: 'M3 12l9-9 9 9M5 10v10h14V10', user: 'M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z', code: 'M16 18l6-6-6-6M8 6l-6 6 6 6', award: 'M12 15a6 6 0 100-12 6 6 0 000 12zM8.2 13.9L7 23l5-3 5 3-1.2-9.1', mail: 'M3 5h18v14H3zM3 7l9 6 9-6', menu: 'M4 6h16M4 12h16M4 18h16', dl: 'M4 16v3h16v-3M12 4v12m-4-4l4 4 4-4', gh: 'M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 00-1-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0020 4.8 5 5 0 0019.9 1S18.7.7 16 2.5a13.4 13.4 0 00-7 0C6.3.7 5.1 1 5.1 1A5 5 0 005 4.8a5.4 5.4 0 00-1.5 3.8c0 5.4 3.3 6.7 6.4 7a3.4 3.4 0 00-1 2.6V22', ig: 'M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zM16 11.4a4 4 0 11-7.9 1.2 4 4 0 017.9-1.2zM17.5 6.5h0', sun: 'M12 17a5 5 0 100-10 5 5 0 000 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4', moon: 'M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z', chev: 'M6 9l6 6 6-6', eye: 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 100-6 3 3 0 000 6z', in: 'M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z', chat: 'M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z', users: 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8', bulb: 'M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z', sync: 'M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0114.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0020.5 15', clock: 'M12 22a10 10 0 100-20 10 10 0 000 20zM12 6v6l4 2' };
+    const setIc = e => { e.setAttribute('viewBox', '0 0 24 24'); e.innerHTML = `<path d="${IC[e.dataset.i]}"/>` };
+    $$('svg.i').forEach(setIc);
+
+    /* SPLASH */
+    let p = 0; const fill = $('#fill'), pct = $('#pct'), ring = $('#ring');
+    const t = setInterval(() => {
+      p = Math.min(100, p + Math.random() * 9 + 3);
+      fill.style.width = p + '%'; pct.textContent = Math.floor(p) + '%'; ring.style.strokeDashoffset = 377 - 377 * p / 100;
+      if (p >= 100) { clearInterval(t); setTimeout(() => { $('#splash').classList.add('out'); setTimeout(() => $('#splash').remove(), 1100) }, 400) }
+    }, 140);
+
+    /* NAVIGATION (hanya konten tengah yang berganti) */
+    let cur = 'home';
+    function go(id) {
+      cur = id;
+      const sk = id === 'tech' || id === 'soft';
+      $$('.view').forEach(v => v.classList.toggle('on', v.id === id));
+      $$('nav button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === id));
+      $('#grpBtn').classList.toggle('par', sk); if (sk) $('.grp').classList.add('open');
+      window.scrollTo({ top: 0 }); closeMenu();
     }
+    $$('nav button[data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
+    $('#grpBtn').onclick = () => { const o = $('.grp').classList.toggle('open'); if (o && cur !== 'tech' && cur !== 'soft') go('tech') };
+    $$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+    const openMenu = () => { $('#side').classList.add('open'); $('#ov').classList.add('on') };
+    const closeMenu = () => { $('#side').classList.remove('open'); $('#ov').classList.remove('on') };
+    $('#menu').onclick = openMenu; $('#ov').onclick = closeMenu;
 
-    btn.addEventListener('click', () => {
-      html.classList.toggle('dark');
-      const isDark = html.classList.contains('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      sun.classList.toggle('hidden', !isDark);
-      moon.classList.toggle('hidden', isDark);
-    });
+    /* THEME */
+    function theme(d) {
+      document.documentElement.dataset.theme = d ? 'dark' : 'light';
+      const i = $('#tic'); i.dataset.i = d ? 'sun' : 'moon'; setIc(i); $('#tt').textContent = d ? 'Mode Terang' : 'Mode Gelap';
+      try { localStorage.setItem('theme', d ? 'dark' : 'light') } catch (e) { }
+    }
+    let saved = null; try { saved = localStorage.getItem('theme') } catch (e) { }
+    theme(saved ? saved === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches);
+    $('#theme').onclick = () => theme(document.documentElement.dataset.theme !== 'dark');
 
-    // Mobile Menu
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
+    /* SKILL ORBIT */
+    const D = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/';
+    const inner = [['HTML', 'html5/html5-original.svg'], ['CSS', 'css3/css3-original.svg'], ['Basic JavaScript', 'javascript/javascript-original.svg']];
+    const outer = [['PHP', 'php/php-original.svg'], ['Laravel', 'laravel/laravel-original.svg'], ['Figma', 'figma/figma-original.svg'], ['Flutter', 'flutter/flutter-original.svg']];
+    function place(el, list) {
+      list.forEach(([n, f], k) => {
+        const a = k / list.length * 2 * Math.PI - Math.PI / 2;
+        const d = document.createElement('div'); d.className = 'it';
+        d.style.left = 50 + 50 * Math.cos(a) + '%'; d.style.top = 50 + 50 * Math.sin(a) + '%';
+        d.innerHTML = `<span>${n}</span><img src="${D + f}" alt="${n}" loading="lazy">`; el.appendChild(d)
+      })
+    }
+    place($('#r1'), inner); place($('#r2'), outer);
+    const techDesc = ['Membangun struktur halaman web yang rapi, semantik, dan mudah diakses.', 'Mendesain tampilan yang responsif dan menarik, dari layout sampai animasi.', 'Menambahkan interaksi dasar pada web seperti menu, form, dan mode gelap.', 'Membuat logika sisi server dan mengolah data untuk aplikasi web dinamis.', 'Mengembangkan aplikasi web yang terstruktur dengan framework PHP modern.', 'Merancang wireframe dan antarmuka sebelum masuk ke tahap coding.', 'Membuat aplikasi mobile lintas platform dengan satu basis kode.'];
+    const techCat = ['Frontend', 'Frontend', 'Frontend', 'Backend', 'Backend', 'Design', 'Mobile'];
+    $('#techList').innerHTML = [...inner, ...outer].map((s, k) => `<div class="card sc" style="--n:${k}"><span class="no">0${k + 1}</span><div class="lg"><img src="${D + s[1]}" alt="${s[0]}"></div><h3>${s[0]}</h3><p>${techDesc[k]}</p><span class="bd">${techCat[k]}</span></div>`).join('');
+    const soft = [['Communication', 'chat', 'Menyampaikan ide dengan jelas dan mendengarkan dengan baik, saat berdiskusi maupun presentasi.'], ['Teamwork', 'users', 'Bekerja sama dalam tim, berbagi tugas, dan saling mendukung demi hasil project terbaik.'], ['Critical Thinking', 'bulb', 'Menganalisis masalah secara logis dan mencari solusi yang tepat, termasuk saat debugging.'], ['Adaptability', 'sync', 'Cepat menyesuaikan diri dengan teknologi, tools, dan situasi baru.'], ['Discipline', 'clock', 'Konsisten mengatur waktu dan menyelesaikan tugas sesuai target.']];
+    $('#softList').innerHTML = soft.map((s, k) => `<div class="card sc" style="--n:${k}"><span class="no">0${k + 1}</span><div class="lg"><svg class="i" viewBox="0 0 24 24"><path d="${IC[s[1]]}"/></svg></div><h3>${s[0]}</h3><p>${s[2]}</p></div>`).join('');
 
-    // Contact Form (Formspree AJAX)
-    const form = document.getElementById('contact-form');
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const data = new FormData(form);
-      const res = await fetch(form.action, {
-        method: 'POST',
-        body: data,
-        headers: { Accept: 'application/json' }
-      });
-      if (res.ok) {
-        form.reset();
-        document.getElementById('form-success').classList.remove('hidden');
-      }
+    /* SERTIFIKAT: ganti data di bawah dengan sertifikat kamu */
+    const certs = [
+      { t: 'Nama Sertifikat 1', by: 'Penerbit / Lembaga', y: '2026', img: 'assets/sertifikat1.jpg' },
+      { t: 'Nama Sertifikat 2', by: 'Penerbit / Lembaga', y: '2026', img: 'assets/sertifikat2.jpg' },
+      { t: 'Nama Sertifikat 3', by: 'Penerbit / Lembaga', y: '2025', img: 'assets/sertifikat3.jpg' }
+    ];
+    $('#certList').innerHTML = certs.map(c => `<div class="card cert" data-img="${c.img}"><div class="im"><img src="${c.img}" alt="${c.t}" onerror="this.remove()"></div><div class="tx"><h3>${c.t}</h3><p>${c.by}</p><small>${c.y}</small></div></div>`).join('');
+    $$('.cert').forEach(c => c.onclick = () => { const i = c.querySelector('.im img'); if (!i) return; $('#lb img').src = c.dataset.img; $('#lb').classList.add('on') });
+    $('#lb').onclick = () => $('#lb').classList.remove('on');
+
+    /* FORM */
+    $('#form').addEventListener('submit', async e => {
+      e.preventDefault(); const f = e.target;
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+        if (r.ok) { f.reset(); $('#ok').style.display = 'block' }
+      } catch (x) { }
     });
   </script>
 </body>
+
 </html>
